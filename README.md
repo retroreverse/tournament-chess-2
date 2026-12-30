@@ -27,3 +27,17 @@ python3 build.py --target utils  # support utilities only
 ```
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+
+> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+
+- **DOS→NT uppercase type macros / search-and-replace artifacts:** Uses `CHAR, INT, LONG, SHORT, UCHAR, UINT, ULONG, USHORT` (often from lazy DOS 16-bit `int`/`long` → NT Win32 search-and-replace porting).
+- **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
+  - *Which archive:*
+    - The DLL was not run on a BBS. Nothing outside this directory was changed, and nothing was committed.
+  - *Targets & Verification Results:*
+    - Compile flags** (exact Worldgroup 3.00 `GCRULES.MAK` `OS=DOS MODEL=L` release flags):
+    - DGCDOS -DGCDOSL -P-c -d -DTSC_C -ml -Tt -K -c -Ob -Oe -Os -k- -Ol -Op -w-sus -w-sig -w-pin -w-pro -g0
+    - Librarian & Linker**: Borland `TLIB 4.00` and `TLINK 7.1` (`research/nt-gsbl/toolchain/BC5/BIN/`) under `dosbox-staging`,
+
