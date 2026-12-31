@@ -19,7 +19,7 @@ from hashlib import sha256
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
+ROOT = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 SRC = HERE / "src"
 OBJ = HERE / "obj"
 OUT = HERE / "out"

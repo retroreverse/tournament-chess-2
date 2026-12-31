@@ -7,7 +7,7 @@ import archive
 
 HERE = Path(__file__).resolve().parent
 SRC, OUT, REF = HERE.parent / 'src', HERE / 'build', HERE / 'ref'
-DEDOS = Path.home().joinpath('agent/dedos')
+DEDOS = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 SDK = Path.home().joinpath('agent/wgmod/wg312-recovery/older-cd/dos/unpacked/GALSRC')     # Worldgroup 3.00 DOS SDK
 SHA = 'bdfb086b11f5ea0755fa6ac184402610075d10b509dc1e2517e3e226855af605'
 OBJECTS = ['CHESS']                                                # one unit = code segment 2, data segment 3

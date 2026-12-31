@@ -4,7 +4,7 @@
 clean, genuine C source with no post-link patching and no inline machine-code blobs.
 
 ```bash
-cd /home/retroreverse/agent/dedos/reconstructions/games/tti-converters
+cd <repo-path>
 python3 build.py                   # clean rebuild + verify all 4 targets
 python3 build.py TTIBKCVT TTICHSPL # clean rebuild + verify specific targets
 ```
@@ -16,7 +16,7 @@ and exits 0 only if every target matches `cmp -s ref/<EXE> out/<EXE>` with exit 
 
 ## Targets & Verification Results
 
-All archives are read-only under `/home/retroreverse/Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Games/`:
+All archives are read-only under `<reference-archive-path> Modules/Games/`:
 
 | Target | Archive / Inner ZIP | Output EXE | Size (bytes) | SHA-256 (rebuilt = reference) | `cmp -s` | Source |
 |---|---|---|---:|---|---|---|
